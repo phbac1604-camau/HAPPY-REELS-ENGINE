@@ -1,0 +1,44 @@
+name: Daily Analytics
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Số ngày đồng bộ (7, 30, 90)"
+        required: false
+        default: "30"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-analytics
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install headless dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Run Meta Insights Sync
+        env:
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
+        run: python cloud_cli_runner.py daily_analytics
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analytics-state
+          path: |
+            reel_performance.db
+            zero_cost_ledger.json
+          if-no-files-found: ignore
+          retention-days: 14

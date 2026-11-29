@@ -1,0 +1,57 @@
+name: Content Factory (Consolidated Morning Pipeline)
+
+on:
+  schedule:
+    # 04:30 Asia/Ho_Chi_Minh = 21:30 UTC (gộp Analytics + Trend + Kế hoạch 18 Reels + Kiểm kho tiết kiệm phút)
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "Ngày mục tiêu YYYY-MM-DD (để trống = ngày mai)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hsaf20-morning-factory
+  cancel-in-progress: false
+
+jobs:
+  morning_pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install headless dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Consolidated Analytics + Trends + 18-Reel Plan + Inventory Check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
+        run: |
+          python cloud_cli_runner.py daily_analytics
+          python cloud_cli_runner.py trend_research
+          if [ -n "${{ inputs.target_date }}" ]; then
+            python cloud_cli_runner.py content_factory --target-date "${{ inputs.target_date }}"
+          else
+            python cloud_cli_runner.py content_factory
+          fi
+          python cloud_cli_runner.py inventory_check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-factory-plan
+          path: |
+            trend_memory.json
+            factory_output/*.json
+            zero_cost_ledger.json
+          if-no-files-found: ignore
+          retention-days: 14

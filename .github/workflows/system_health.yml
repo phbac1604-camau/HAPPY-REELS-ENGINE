@@ -1,0 +1,35 @@
+name: System Health & Zero-Cost Self-Healing
+
+on:
+  schedule:
+    # Kiểm tra sức khỏe định kỳ mỗi Chủ Nhật 01:00 UTC (08:00 VN) để tiết kiệm phút
+    - cron: "0 1 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-health
+  cancel-in-progress: true
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg for Test Verification
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Run System Health & Automated Regression Suite
+        run: |
+          python cloud_cli_runner.py system_health
+          python -m unittest discover -s . -p "test_*.py" -v

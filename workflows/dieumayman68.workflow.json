@@ -1,0 +1,191 @@
+{
+  "workflow_id": "autopilot_dieumayman68_v20",
+  "name": "Quy trình Cloud Autopilot — Điều May Mắn",
+  "fanpage_id": "dieumayman68",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "created_at": "2026-11-29T22:54:08+07:00",
+  "entry_node": "n_schedule",
+  "nodes": [
+    {
+      "id": "n_schedule",
+      "type": "Schedule",
+      "config": {
+        "slots": [
+          "06:30",
+          "11:30",
+          "19:30"
+        ]
+      }
+    },
+    {
+      "id": "n_insights",
+      "type": "FacebookInsights",
+      "config": {
+        "days": 30,
+        "on_error": "continue"
+      }
+    },
+    {
+      "id": "n_trends",
+      "type": "TrendResearch",
+      "config": {
+        "geo": "VN"
+      }
+    },
+    {
+      "id": "n_script",
+      "type": "ScriptGenerator",
+      "config": {
+        "reels_count": 3,
+        "mix": "70-20-10"
+      }
+    },
+    {
+      "id": "n_img",
+      "type": "ImageRenderer",
+      "config": {
+        "resolution": "1080x1920",
+        "palettes": [
+          "vang_le_hoi",
+          "vang_hoang_hon",
+          "cam_hoang_hon",
+          "hong_dao",
+          "xanh_ngoc_bich"
+        ]
+      }
+    },
+    {
+      "id": "n_vid",
+      "type": "VideoRenderer",
+      "config": {
+        "duration_sec": 16.0,
+        "mode": "CLOUD",
+        "max_iterations": 2
+      }
+    },
+    {
+      "id": "n_qc",
+      "type": "QualityControl",
+      "config": {
+        "require_9x16": true,
+        "require_audio": true
+      }
+    },
+    {
+      "id": "n_cond_qc",
+      "type": "Condition",
+      "config": {
+        "field": "qc_passed",
+        "operator": "==",
+        "value": true
+      }
+    },
+    {
+      "id": "n_approval",
+      "type": "HumanApproval",
+      "config": {
+        "required_when_first_live": true
+      }
+    },
+    {
+      "id": "n_publish",
+      "type": "Publish",
+      "config": {
+        "dry_run_default": true,
+        "lead_hours": 48
+      }
+    },
+    {
+      "id": "n_comments",
+      "type": "CommentReply",
+      "config": {
+        "safe_categories_only": true
+      }
+    },
+    {
+      "id": "n_learn",
+      "type": "Learning",
+      "config": {
+        "brain": "V70"
+      }
+    },
+    {
+      "id": "n_report",
+      "type": "Report",
+      "config": {
+        "formats": [
+          "html",
+          "json",
+          "xlsx"
+        ]
+      }
+    },
+    {
+      "id": "n_notify",
+      "type": "Notification",
+      "config": {
+        "channel": "dashboard_log"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n_schedule",
+      "to": "n_insights"
+    },
+    {
+      "from": "n_insights",
+      "to": "n_trends"
+    },
+    {
+      "from": "n_trends",
+      "to": "n_script"
+    },
+    {
+      "from": "n_script",
+      "to": "n_img"
+    },
+    {
+      "from": "n_img",
+      "to": "n_vid"
+    },
+    {
+      "from": "n_vid",
+      "to": "n_qc"
+    },
+    {
+      "from": "n_qc",
+      "to": "n_cond_qc"
+    },
+    {
+      "from": "n_cond_qc",
+      "to": "n_approval",
+      "when": "true"
+    },
+    {
+      "from": "n_cond_qc",
+      "to": "n_notify",
+      "when": "false"
+    },
+    {
+      "from": "n_approval",
+      "to": "n_publish"
+    },
+    {
+      "from": "n_publish",
+      "to": "n_comments"
+    },
+    {
+      "from": "n_comments",
+      "to": "n_learn"
+    },
+    {
+      "from": "n_learn",
+      "to": "n_report"
+    },
+    {
+      "from": "n_report",
+      "to": "n_notify"
+    }
+  ]
+}

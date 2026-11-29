@@ -1,0 +1,52 @@
+name: Video Production (Headless Cloud FFmpeg)
+
+on:
+  schedule:
+    # 05:00 Asia/Ho_Chi_Minh = 22:00 UTC
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Số lượng Reels dựng trong lượt này (1-18)"
+        required: false
+        default: "18"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-video-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg & Open-Source Vietnamese Fonts (Noto Sans OFL)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install Python dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Render 1080x1920 Seamless Loop Reels & Run QC
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          LIMIT_VAL="${{ inputs.limit }}"
+          if [ -z "$LIMIT_VAL" ]; then LIMIT_VAL="18"; fi
+          python cloud_cli_runner.py video_production --limit "$LIMIT_VAL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-reels-batch
+          path: |
+            factory_output/**/*.mp4
+            factory_output/**/*.json
+          if-no-files-found: ignore
+          retention-days: 7

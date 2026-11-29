@@ -1,0 +1,37 @@
+name: Community Manager (Safe Comment Moderation)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-community
+  cancel-in-progress: false
+
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Process & Classify Comments
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
+        run: python cloud_cli_runner.py community_manager
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comments-review-queue
+          path: comments_manager.db
+          if-no-files-found: ignore
+          retention-days: 14

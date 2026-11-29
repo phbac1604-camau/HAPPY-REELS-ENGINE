@@ -1,0 +1,38 @@
+{
+  "live_enabled": false,
+  "adapter_module": "reels_scheduler_adapter",
+  "reserve_hours": 48,
+  "minimum_lead_minutes": 30,
+  "pages": {
+    "dieumayman68": {
+      "enabled": false,
+      "page_id": "1001",
+      "url": "https://www.facebook.com/dieumayman68/"
+    },
+    "tienbuoc68": {
+      "enabled": false,
+      "page_id": "1002",
+      "url": "https://www.facebook.com/tienbuoc68/"
+    },
+    "longbieton68": {
+      "enabled": false,
+      "page_id": "",
+      "url": "https://www.facebook.com/longbieton68/"
+    },
+    "songthuannhip68": {
+      "enabled": false,
+      "page_id": "",
+      "url": "https://www.facebook.com/songthuannhip68/"
+    },
+    "dieutuyetvoi168": {
+      "enabled": false,
+      "page_id": "",
+      "url": "https://www.facebook.com/dieutuyetvoi168/"
+    },
+    "thiennhien68": {
+      "enabled": false,
+      "page_id": "",
+      "url": "https://www.facebook.com/thiennhien68/"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HAPPY SOCIAL AI FACTORY 20.0 — Cloud Autopilot Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1>🚀 HAPPY SOCIAL AI 20.0</h1>
+        <span>Cloud Autopilot • 6 Fanpage • 18 Reels/ngày</span>
+      </div>
+      <nav id="navMenu"></nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="btnMenuToggle" aria-label="Mở menu">☰ Menu</button>
+          <strong id="screenTitle">1. Tổng quan</strong>
+        </div>
+        <div class="btn-group" style="margin-top:0">
+          <span id="connStatusPill" class="conn-pill disconnected">⚠️ Chưa kết nối GitHub Engine riêng tư</span>
+          <button class="btn secondary" id="btnThemeToggle">☀️ Sáng / 🌙 Tối</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainView"></main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

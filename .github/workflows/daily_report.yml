@@ -1,0 +1,45 @@
+name: Daily Report (22:00 VN Consolidated Evening Pipeline)
+
+on:
+  schedule:
+    # 21:55 Asia/Ho_Chi_Minh = 14:55 UTC (gộp Community + Learning V70 + Báo cáo 22h tiết kiệm phút)
+    - cron: "55 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-evening-report
+  cancel-in-progress: false
+
+jobs:
+  evening_pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Run Community Summary + V70 Learning + 22h Daily Report (HTML/JSON/Excel)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
+        run: |
+          python cloud_cli_runner.py community_manager
+          python cloud_cli_runner.py daily_learning
+          python cloud_cli_runner.py daily_report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-reports-22h
+          path: |
+            reports/*.html
+            reports/*.json
+            reports/*.xlsx
+          if-no-files-found: ignore
+          retention-days: 30

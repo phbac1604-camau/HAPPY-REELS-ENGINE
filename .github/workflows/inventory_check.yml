@@ -1,0 +1,26 @@
+name: Inventory Check (24-48h Reserve)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-inventory
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install requests tzdata
+      - name: Check 48h Reserve Schedule Status
+        run: python cloud_cli_runner.py inventory_check

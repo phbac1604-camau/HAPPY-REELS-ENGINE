@@ -1,0 +1,43 @@
+# Secrets, tokens & credentials
+.env
+.env.*
+!.env.example
+token.json
+credentials.json
+meta_tokens.json
+ai_studio_config.json
+*.key
+*.pem
+
+# Databases & runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Generated backups & output artifacts
+_backup_v9/
+backups/
+output/
+cloud_output/
+factory_output/
+reports/
+logs/
+*.log
+auto_pipeline_result.json
+input_kịch_bản_tự_động.json
+Video_Hoan_Thien/
+zero_cost_ledger.json
+self_healing_proposals.json
+published_video_hashes.json
+meta_connection_state.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/

@@ -1,0 +1,20 @@
+{
+  "schema_version": "60.0",
+  "min_reels_for_update": 5,
+  "max_weight_step": 0.15,
+  "min_weight": 0.4,
+  "max_weight": 2.5,
+  "outlier_damping_cap": 2.0,
+  "semantic_similarity_threshold": 0.65,
+  "forbidden_bait_phrases": [
+    "bình luận số",
+    "comment số",
+    "chấm để nhận lộc",
+    "chia sẻ để gặp may",
+    "chữa khỏi bách bệnh",
+    "giàu sang tức thì",
+    "lộc trời rơi xuống"
+  ],
+  "auto_modify_python_code": false,
+  "proposal_output_file": "ai_code_proposals.json"
+}

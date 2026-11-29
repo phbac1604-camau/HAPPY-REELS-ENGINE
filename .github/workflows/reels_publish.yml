@@ -1,0 +1,58 @@
+name: Reels Publish (Meta Reels API — Dry Run Default)
+
+on:
+  schedule:
+    # 06:25, 11:25, 19:25 Asia/Ho_Chi_Minh = 23:25, 04:25, 12:25 UTC
+    # Lưu ý: GitHub Actions cron có thể trễ vài phút vào giờ cao điểm; ưu tiên đặt lịch trước 48h qua SCHEDULED.
+    - cron: "25 23 * * *"
+    - cron: "25 4 * * *"
+    - cron: "25 12 * * *"
+  workflow_dispatch:
+    inputs:
+      live_mode:
+        description: "Chạy xuất bản thật? (true/false — mặc định false = Dry Run)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsaf20-publish-lock
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg for Pre-Publish QC
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Execute Reels Publish / Reconcile
+        env:
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
+          REELS_LIVE_APPROVED: ${{ secrets.REELS_LIVE_APPROVED }}
+        run: |
+          if [ "${{ inputs.live_mode }}" = "true" ]; then
+            python cloud_cli_runner.py reels_publish --live
+          else
+            python cloud_cli_runner.py reels_publish
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publish-ledger
+          path: publish_ledger.db
+          if-no-files-found: ignore
+          retention-days: 30

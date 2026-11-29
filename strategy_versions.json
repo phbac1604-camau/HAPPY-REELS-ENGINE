@@ -1,0 +1,11 @@
+{
+  "current_global_version": "v60.1",
+  "history": [
+    {
+      "version": "v60.1",
+      "created_at": "2026-11-29T22:25:00+07:00",
+      "notes": "Khởi tạo cấu hình chiến lược độc lập cho 6 Fanpage (70/20/10).",
+      "snapshots": {}
+    }
+  ]
+}

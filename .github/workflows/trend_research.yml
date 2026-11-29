@@ -1,0 +1,32 @@
+name: Trend Research
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hsaf20-trends
+  cancel-in-progress: true
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install headless dependencies
+        run: pip install requests openpyxl pydantic python-dotenv pillow tzdata
+      - name: Run Daily Trend Research (VN)
+        run: python cloud_cli_runner.py trend_research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trend-memory
+          path: trend_memory.json
+          if-no-files-found: ignore
+          retention-days: 14

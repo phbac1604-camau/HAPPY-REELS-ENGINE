@@ -1,0 +1,611 @@
+{
+  "schema_version": "20.0-V70",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "daily_slots": [
+    "06:30",
+    "11:30",
+    "19:30"
+  ],
+  "reels_per_page_per_day": 3,
+  "strategy_mix": {
+    "proven": 0.7,
+    "trending": 0.2,
+    "experimental": 0.1
+  },
+  "fanpages": {
+    "dieumayman68": {
+      "profile_id": "dieumayman68",
+      "legacy_preset_id": "dieu-may-man",
+      "display_name": "Điều May Mắn",
+      "url": "https://www.facebook.com/dieumayman68/",
+      "username": "dieumayman68",
+      "page_id": "",
+      "verified_name": "",
+      "verified": false,
+      "enabled": false,
+      "spirit": "Niềm hy vọng, năng lượng tích cực, cơ hội, thái độ sống và sự tử tế.",
+      "content_pillars": [
+        "Niềm hy vọng mỗi ngày",
+        "Năng lượng tích cực",
+        "Cơ hội từ sự tử tế",
+        "Thái độ sống lạc quan"
+      ],
+      "tone_of_voice": "Ấm áp, truyền cảm hứng nhẹ nhàng, gần gũi, khích lệ niềm tin.",
+      "palettes": [
+        "vang_le_hoi",
+        "vang_hoang_hon",
+        "cam_hoang_hon",
+        "hong_dao",
+        "xanh_ngoc_bich"
+      ],
+      "hashtags": [
+        "#DieuMayMan",
+        "#NangLuongTichCuc",
+        "#SuTuTe",
+        "#SongLacQuan"
+      ],
+      "visual_mood": "warm morning sunlight, golden hope rays, gentle hopeful sky",
+      "engagement_questions": [
+        "Hôm nay điều nhỏ bé nào mang lại cho bạn niềm vui?",
+        "Bạn đã từng nhận được một sự tử tế bất ngờ nào chưa?",
+        "Nếu gửi một lời chúc may mắn cho người thân hôm nay, bạn sẽ nói gì?"
+      ],
+      "topic_weights": {
+        "hy_vong": 1.0,
+        "su_tu_te": 1.0,
+        "thai_do_song": 1.0,
+        "co_hoi": 1.0
+      },
+      "palette_weights": {},
+      "title_style_weights": {
+        "khang_dinh": 1.0,
+        "cau_hoi": 1.0,
+        "nhan_nhu": 1.0
+      },
+      "strategy_version": "v60.1",
+      "brand_dna": {
+        "core_identity": "Điều May Mắn",
+        "mission": "Niềm hy vọng, năng lượng tích cực, cơ hội, thái độ sống và sự tử tế.",
+        "audience": "Độc giả Việt Nam yêu thích giá trị sống tích cực và chân thực"
+      },
+      "hook_library": [
+        "Bạn có nhận ra điều quý giá nhất trong niềm hy vọng mỗi ngày là gì không?",
+        "3 điều nhỏ giúp ngày hôm nay của bạn nhẹ nhàng hơn:",
+        "Đôi khi chỉ cần chậm lại một nhịp để thấy thái độ sống lạc quan..."
+      ],
+      "caption_library": [
+        "Niềm hy vọng, năng lượng tích cực, cơ hội, thái độ sống và sự tử tế. Cùng chia sẻ góc nhìn của bạn nhé!",
+        "Mỗi ngày một điều tốt đẹp cùng Điều May Mắn."
+      ],
+      "hashtag_strategy": {
+        "primary": [
+          "#DieuMayMan",
+          "#NangLuongTichCuc",
+          "#SuTuTe",
+          "#SongLacQuan"
+        ],
+        "max_tags": 5,
+        "rotate_seasonal": true
+      },
+      "color_palette": [
+        "vang_le_hoi",
+        "vang_hoang_hon",
+        "cam_hoang_hon",
+        "hong_dao",
+        "xanh_ngoc_bich"
+      ],
+      "visual_style": {
+        "mood": "warm morning sunlight, golden hope rays, gentle hopeful sky",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "default_loop_sec": 16.0
+      },
+      "topic_history": [],
+      "performance_history": [],
+      "learning_memory": {
+        "content_mix": {
+          "proven": 0.7,
+          "trending": 0.2,
+          "experimental": 0.1
+        },
+        "insights_notes": [],
+        "last_learned_at": null
+      }
+    },
+    "tienbuoc68": {
+      "profile_id": "tienbuoc68",
+      "legacy_preset_id": "but-pha",
+      "display_name": "Tiến Bước",
+      "url": "https://www.facebook.com/tienbuoc68/",
+      "username": "tienbuoc68",
+      "page_id": "",
+      "verified_name": "",
+      "verified": false,
+      "enabled": false,
+      "spirit": "Kỷ luật, nghị lực, vượt khó, phát triển bản thân và hành động.",
+      "content_pillars": [
+        "Kỷ luật bản thân",
+        "Nghị lực vượt khó",
+        "Phát triển bản thân mỗi ngày",
+        "Hành động thực tế"
+      ],
+      "tone_of_voice": "Dứt khoát, mạnh mẽ, thực tế, không sáo rỗng, thôi thúc hành động.",
+      "palettes": [
+        "cam_hoang_hon",
+        "do_ruc",
+        "vang_chanh",
+        "xanh_duong",
+        "xanh_ngoc_bich"
+      ],
+      "hashtags": [
+        "#TienBuoc",
+        "#KyLuatBanThan",
+        "#NghiLuc",
+        "#PhatTrienBanThan"
+      ],
+      "visual_mood": "sunrise mountain peak, determined forward motion, crisp morning sky",
+      "engagement_questions": [
+        "Điều gì giúp bạn có thêm động lực khi gặp khó khăn?",
+        "Hôm nay bạn chọn kỷ luật ở việc nhỏ nào?",
+        "Thói quen nào đã giúp bạn tiến bộ rõ rệt nhất?"
+      ],
+      "topic_weights": {
+        "ky_luat": 1.0,
+        "nghi_luc": 1.0,
+        "vuot_kho": 1.0,
+        "hanh_dong": 1.0
+      },
+      "palette_weights": {},
+      "title_style_weights": {
+        "khang_dinh": 1.0,
+        "cau_hoi": 1.0,
+        "nhan_nhu": 1.0
+      },
+      "strategy_version": "v60.1",
+      "brand_dna": {
+        "core_identity": "Tiến Bước",
+        "mission": "Kỷ luật, nghị lực, vượt khó, phát triển bản thân và hành động.",
+        "audience": "Độc giả Việt Nam yêu thích giá trị sống tích cực và chân thực"
+      },
+      "hook_library": [
+        "Bạn có nhận ra điều quý giá nhất trong kỷ luật bản thân là gì không?",
+        "3 điều nhỏ giúp ngày hôm nay của bạn nhẹ nhàng hơn:",
+        "Đôi khi chỉ cần chậm lại một nhịp để thấy hành động thực tế..."
+      ],
+      "caption_library": [
+        "Kỷ luật, nghị lực, vượt khó, phát triển bản thân và hành động. Cùng chia sẻ góc nhìn của bạn nhé!",
+        "Mỗi ngày một điều tốt đẹp cùng Tiến Bước."
+      ],
+      "hashtag_strategy": {
+        "primary": [
+          "#TienBuoc",
+          "#KyLuatBanThan",
+          "#NghiLuc",
+          "#PhatTrienBanThan"
+        ],
+        "max_tags": 5,
+        "rotate_seasonal": true
+      },
+      "color_palette": [
+        "cam_hoang_hon",
+        "do_ruc",
+        "vang_chanh",
+        "xanh_duong",
+        "xanh_ngoc_bich"
+      ],
+      "visual_style": {
+        "mood": "sunrise mountain peak, determined forward motion, crisp morning sky",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "default_loop_sec": 16.0
+      },
+      "topic_history": [],
+      "performance_history": [],
+      "learning_memory": {
+        "content_mix": {
+          "proven": 0.7,
+          "trending": 0.2,
+          "experimental": 0.1
+        },
+        "insights_notes": [],
+        "last_learned_at": null
+      }
+    },
+    "longbieton68": {
+      "profile_id": "longbieton68",
+      "legacy_preset_id": "dieu-tuyet-voi",
+      "display_name": "Lòng Biết Ơn",
+      "url": "https://www.facebook.com/longbieton68/",
+      "username": "longbieton68",
+      "page_id": "",
+      "verified_name": "",
+      "verified": false,
+      "enabled": false,
+      "spirit": "Gia đình, cha mẹ, tình thân, lòng biết ơn và trân trọng hiện tại.",
+      "content_pillars": [
+        "Ơn nghĩa cha mẹ",
+        "Tình thân gia đình",
+        "Lòng biết ơn mỗi ngày",
+        "Trân trọng hiện tại"
+      ],
+      "tone_of_voice": "Chân thành, sâu lắng, ấm áp tình gia đình, chạm cảm xúc.",
+      "palettes": [
+        "hong_dao",
+        "vang_le_hoi",
+        "lilac_sang",
+        "phan_hong_sang",
+        "cam_hoang_hon"
+      ],
+      "hashtags": [
+        "#LongBietOn",
+        "#GiaDinh",
+        "#ChaMe",
+        "#TranTrongHienTai"
+      ],
+      "visual_mood": "warm family dinner light, golden heartfelt glow, nostalgic home",
+      "engagement_questions": [
+        "Hôm nay bạn cảm thấy biết ơn điều gì nhất?",
+        "Lần gần nhất bạn gọi điện hỏi thăm cha mẹ là khi nào?",
+        "Khoảnh khắc gia đình nào khiến bạn nhớ mãi?"
+      ],
+      "topic_weights": {
+        "cha_me": 1.0,
+        "gia_dinh": 1.0,
+        "biet_on": 1.0,
+        "hien_tai": 1.0
+      },
+      "palette_weights": {},
+      "title_style_weights": {
+        "khang_dinh": 1.0,
+        "cau_hoi": 1.0,
+        "nhan_nhu": 1.0
+      },
+      "strategy_version": "v60.1",
+      "brand_dna": {
+        "core_identity": "Lòng Biết Ơn",
+        "mission": "Gia đình, cha mẹ, tình thân, lòng biết ơn và trân trọng hiện tại.",
+        "audience": "Độc giả Việt Nam yêu thích giá trị sống tích cực và chân thực"
+      },
+      "hook_library": [
+        "Bạn có nhận ra điều quý giá nhất trong ơn nghĩa cha mẹ là gì không?",
+        "3 điều nhỏ giúp ngày hôm nay của bạn nhẹ nhàng hơn:",
+        "Đôi khi chỉ cần chậm lại một nhịp để thấy trân trọng hiện tại..."
+      ],
+      "caption_library": [
+        "Gia đình, cha mẹ, tình thân, lòng biết ơn và trân trọng hiện tại. Cùng chia sẻ góc nhìn của bạn nhé!",
+        "Mỗi ngày một điều tốt đẹp cùng Lòng Biết Ơn."
+      ],
+      "hashtag_strategy": {
+        "primary": [
+          "#LongBietOn",
+          "#GiaDinh",
+          "#ChaMe",
+          "#TranTrongHienTai"
+        ],
+        "max_tags": 5,
+        "rotate_seasonal": true
+      },
+      "color_palette": [
+        "hong_dao",
+        "vang_le_hoi",
+        "lilac_sang",
+        "phan_hong_sang",
+        "cam_hoang_hon"
+      ],
+      "visual_style": {
+        "mood": "warm family dinner light, golden heartfelt glow, nostalgic home",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "default_loop_sec": 16.0
+      },
+      "topic_history": [],
+      "performance_history": [],
+      "learning_memory": {
+        "content_mix": {
+          "proven": 0.7,
+          "trending": 0.2,
+          "experimental": 0.1
+        },
+        "insights_notes": [],
+        "last_learned_at": null
+      }
+    },
+    "songthuannhip68": {
+      "profile_id": "songthuannhip68",
+      "legacy_preset_id": "song-thuan-nhip",
+      "display_name": "Sống Thuận Nhịp",
+      "url": "https://www.facebook.com/songthuannhip68/",
+      "username": "songthuannhip68",
+      "page_id": "",
+      "verified_name": "",
+      "verified": false,
+      "enabled": false,
+      "spirit": "Sống chậm, cân bằng, bình an, chấp nhận và buông bỏ.",
+      "content_pillars": [
+        "Sống chậm lại",
+        "Cân bằng thân tâm",
+        "Bình an nội tâm",
+        "Chấp nhận và buông bỏ"
+      ],
+      "tone_of_voice": "Nhẹ nhàng, điềm tĩnh, thư thái, không phán xét, vỗ về tâm trí.",
+      "palettes": [
+        "xanh_la_cay",
+        "xanh_ngoc_bich",
+        "xanh_duong",
+        "lilac_sang",
+        "trang_tinh_khoi"
+      ],
+      "hashtags": [
+        "#SongThuanNhip",
+        "#SongCham",
+        "#BinhAn",
+        "#CanBangCuocSong"
+      ],
+      "visual_mood": "calm morning tea mist, soft flowing water, peaceful slow living",
+      "engagement_questions": [
+        "Khoảnh khắc bình yên nhất trong ngày của bạn là khi nào?",
+        "Khi tâm trí quá tải, bạn thường làm gì để dịu lại?",
+        "Hôm nay bạn cho phép bản thân buông bỏ điều gì?"
+      ],
+      "topic_weights": {
+        "song_cham": 1.0,
+        "binh_an": 1.0,
+        "can_bang": 1.0,
+        "buong_bo": 1.0
+      },
+      "palette_weights": {},
+      "title_style_weights": {
+        "khang_dinh": 1.0,
+        "cau_hoi": 1.0,
+        "nhan_nhu": 1.0
+      },
+      "strategy_version": "v60.1",
+      "brand_dna": {
+        "core_identity": "Sống Thuận Nhịp",
+        "mission": "Sống chậm, cân bằng, bình an, chấp nhận và buông bỏ.",
+        "audience": "Độc giả Việt Nam yêu thích giá trị sống tích cực và chân thực"
+      },
+      "hook_library": [
+        "Bạn có nhận ra điều quý giá nhất trong sống chậm lại là gì không?",
+        "3 điều nhỏ giúp ngày hôm nay của bạn nhẹ nhàng hơn:",
+        "Đôi khi chỉ cần chậm lại một nhịp để thấy chấp nhận và buông bỏ..."
+      ],
+      "caption_library": [
+        "Sống chậm, cân bằng, bình an, chấp nhận và buông bỏ. Cùng chia sẻ góc nhìn của bạn nhé!",
+        "Mỗi ngày một điều tốt đẹp cùng Sống Thuận Nhịp."
+      ],
+      "hashtag_strategy": {
+        "primary": [
+          "#SongThuanNhip",
+          "#SongCham",
+          "#BinhAn",
+          "#CanBangCuocSong"
+        ],
+        "max_tags": 5,
+        "rotate_seasonal": true
+      },
+      "color_palette": [
+        "xanh_la_cay",
+        "xanh_ngoc_bich",
+        "xanh_duong",
+        "lilac_sang",
+        "trang_tinh_khoi"
+      ],
+      "visual_style": {
+        "mood": "calm morning tea mist, soft flowing water, peaceful slow living",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "default_loop_sec": 16.0
+      },
+      "topic_history": [],
+      "performance_history": [],
+      "learning_memory": {
+        "content_mix": {
+          "proven": 0.7,
+          "trending": 0.2,
+          "experimental": 0.1
+        },
+        "insights_notes": [],
+        "last_learned_at": null
+      }
+    },
+    "dieutuyetvoi168": {
+      "profile_id": "dieutuyetvoi168",
+      "legacy_preset_id": "vung-tin-vuot-len-chinh-minh",
+      "display_name": "Điều Tuyệt Vời",
+      "url": "https://www.facebook.com/dieutuyetvoi168/",
+      "username": "dieutuyetvoi168",
+      "page_id": "",
+      "verified_name": "",
+      "verified": false,
+      "enabled": false,
+      "spirit": "Bài học cuộc sống, niềm vui, trưởng thành và những điều tốt đẹp.",
+      "content_pillars": [
+        "Bài học cuộc sống",
+        "Niềm vui giản dị",
+        "Trưởng thành qua trải nghiệm",
+        "Những điều tốt đẹp quanh ta"
+      ],
+      "tone_of_voice": "Sâu sắc, ấm áp, tích cực, giàu chiêm nghiệm nhưng dễ hiểu.",
+      "palettes": [
+        "hong_neon",
+        "vang_le_hoi",
+        "xanh_duong",
+        "hong_dao",
+        "cam_hoang_hon"
+      ],
+      "hashtags": [
+        "#DieuTuyetVoi",
+        "#BaiHocCuocSong",
+        "#TruongThanh",
+        "#SongDep"
+      ],
+      "visual_mood": "golden hour city park, warm smile, uplifting life moments",
+      "engagement_questions": [
+        "Bài học cuộc sống nào đến với bạn muộn nhưng rất đáng giá?",
+        "Điều tuyệt vời nhất tuần này của bạn là gì?",
+        "Bạn thấy mình đã trưởng thành hơn điều gì so với năm ngoái?"
+      ],
+      "topic_weights": {
+        "bai_hoc": 1.0,
+        "niem_vui": 1.0,
+        "truong_thanh": 1.0,
+        "tot_dep": 1.0
+      },
+      "palette_weights": {},
+      "title_style_weights": {
+        "khang_dinh": 1.0,
+        "cau_hoi": 1.0,
+        "nhan_nhu": 1.0
+      },
+      "strategy_version": "v60.1",
+      "brand_dna": {
+        "core_identity": "Điều Tuyệt Vời",
+        "mission": "Bài học cuộc sống, niềm vui, trưởng thành và những điều tốt đẹp.",
+        "audience": "Độc giả Việt Nam yêu thích giá trị sống tích cực và chân thực"
+      },
+      "hook_library": [
+        "Bạn có nhận ra điều quý giá nhất trong bài học cuộc sống là gì không?",
+        "3 điều nhỏ giúp ngày hôm nay của bạn nhẹ nhàng hơn:",
+        "Đôi khi chỉ cần chậm lại một nhịp để thấy những điều tốt đẹp quanh ta..."
+      ],
+      "caption_library": [
+        "Bài học cuộc sống, niềm vui, trưởng thành và những điều tốt đẹp. Cùng chia sẻ góc nhìn của bạn nhé!",
+        "Mỗi ngày một điều tốt đẹp cùng Điều Tuyệt Vời."
+      ],
+      "hashtag_strategy": {
+        "primary": [
+          "#DieuTuyetVoi",
+          "#BaiHocCuocSong",
+          "#TruongThanh",
+          "#SongDep"
+        ],
+        "max_tags": 5,
+        "rotate_seasonal": true
+      },
+      "color_palette": [
+        "hong_neon",
+        "vang_le_hoi",
+        "xanh_duong",
+        "hong_dao",
+        "cam_hoang_hon"
+      ],
+      "visual_style": {
+        "mood": "golden hour city park, warm smile, uplifting life moments",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "default_loop_sec": 16.0
+      },
+      "topic_history": [],
+      "performance_history": [],
+      "learning_memory": {
+        "content_mix": {
+          "proven": 0.7,
+          "trending": 0.2,
+          "experimental": 0.1
+        },
+        "insights_notes": [],
+        "last_learned_at": null
+      }
+    },
+    "thiennhien68": {
+      "profile_id": "thiennhien68",
+      "legacy_preset_id": "thien-nhien-tinh-lang",
+      "display_name": "Thiên Nhiên",
+      "url": "https://www.facebook.com/thiennhien68/",
+      "username": "thiennhien68",
+      "page_id": "",
+      "verified_name": "",
+      "verified": false,
+      "enabled": false,
+      "spirit": "Cảnh đẹp, thư giãn, âm thanh tự nhiên và sự tĩnh lặng.",
+      "content_pillars": [
+        "Cảnh đẹp thiên nhiên",
+        "Thư giãn tâm trí",
+        "Âm thanh tự nhiên",
+        "Sự tĩnh lặng chữa lành"
+      ],
+      "tone_of_voice": "Trong trẻo, ít lời, gợi hình ảnh thiên nhiên và hơi thở thư giãn.",
+      "palettes": [
+        "xanh_la_cay",
+        "xanh_ngoc_bich",
+        "xanh_duong",
+        "trang_tinh_khoi",
+        "vang_hoang_hon"
+      ],
+      "hashtags": [
+        "#ThienNhien",
+        "#ThuGian",
+        "#TinhLang",
+        "#CanhDepThienNhien"
+      ],
+      "visual_mood": "misty green forest, gentle waterfall, peaceful mountain breeze, soft sunlight",
+      "engagement_questions": [
+        "Bạn thích ngắm biển, rừng cây hay bầu trời hoàng hôn hơn?",
+        "Âm thanh thiên nhiên nào giúp bạn dễ ngủ nhất?",
+        "Nơi nào có thiên nhiên khiến bạn muốn quay lại nhất?"
+      ],
+      "topic_weights": {
+        "canh_dep": 1.0,
+        "thu_gian": 1.0,
+        "am_thanh_tu_nhien": 1.0,
+        "tinh_lang": 1.0
+      },
+      "palette_weights": {},
+      "title_style_weights": {
+        "khang_dinh": 1.0,
+        "cau_hoi": 1.0,
+        "nhan_nhu": 1.0
+      },
+      "strategy_version": "v60.1",
+      "brand_dna": {
+        "core_identity": "Thiên Nhiên",
+        "mission": "Cảnh đẹp, thư giãn, âm thanh tự nhiên và sự tĩnh lặng.",
+        "audience": "Độc giả Việt Nam yêu thích giá trị sống tích cực và chân thực"
+      },
+      "hook_library": [
+        "Bạn có nhận ra điều quý giá nhất trong cảnh đẹp thiên nhiên là gì không?",
+        "3 điều nhỏ giúp ngày hôm nay của bạn nhẹ nhàng hơn:",
+        "Đôi khi chỉ cần chậm lại một nhịp để thấy sự tĩnh lặng chữa lành..."
+      ],
+      "caption_library": [
+        "Cảnh đẹp, thư giãn, âm thanh tự nhiên và sự tĩnh lặng. Cùng chia sẻ góc nhìn của bạn nhé!",
+        "Mỗi ngày một điều tốt đẹp cùng Thiên Nhiên."
+      ],
+      "hashtag_strategy": {
+        "primary": [
+          "#ThienNhien",
+          "#ThuGian",
+          "#TinhLang",
+          "#CanhDepThienNhien"
+        ],
+        "max_tags": 5,
+        "rotate_seasonal": true
+      },
+      "color_palette": [
+        "xanh_la_cay",
+        "xanh_ngoc_bich",
+        "xanh_duong",
+        "trang_tinh_khoi",
+        "vang_hoang_hon"
+      ],
+      "visual_style": {
+        "mood": "misty green forest, gentle waterfall, peaceful mountain breeze, soft sunlight",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "default_loop_sec": 16.0
+      },
+      "topic_history": [],
+      "performance_history": [],
+      "learning_memory": {
+        "content_mix": {
+          "proven": 0.7,
+          "trending": 0.2,
+          "experimental": 0.1
+        },
+        "insights_notes": [],
+        "last_learned_at": null
+      }
+    }
+  }
+}
